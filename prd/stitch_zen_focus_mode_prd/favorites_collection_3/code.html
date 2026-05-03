@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soft Flow - The Reveal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "ink": "#1A1918",
+                        "paper": "#F4F1EA",
+                        "paper-dark": "#EBE7DE",
+                        "hanko": "#C24C3A",
+                        "graphite": "#8C8881",
+                    },
+                    fontFamily: {
+                        "serif": ['"Noto Serif SC"', "serif"],
+                        "mono": ['"JetBrains Mono"', "monospace"],
+                    },
+                    borderRadius: {
+                        "card": "24px",
+                        "pill": "9999px",
+                    },
+                    backgroundImage: {
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .bg-texture::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+        .card-shadow {
+            box-shadow: 0 4px 30px -4px rgba(26, 25, 24, 0.08), 0 2px 10px -2px rgba(26, 25, 24, 0.04);
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-paper text-ink font-serif antialiased h-screen flex flex-col overflow-hidden bg-texture relative selection:bg-hanko selection:text-paper">
+<header class="flex-none pt-12 pb-2 px-6 flex justify-between items-center relative z-10">
+<div class="w-8">
+</div>
+<span class="font-mono text-[11px] tracking-widest text-graphite font-medium uppercase">14 / 52</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-ink/5 transition-colors">
+<span class="material-symbols-outlined text-[24px] text-ink opacity-80">menu</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-6 py-4 relative z-0">
+<div class="relative w-full max-w-sm h-[70vh]">
+<div class="absolute inset-0 bg-paper border border-ink/10 rounded-card transform rotate-[-2deg] translate-y-2 opacity-50 shadow-sm"></div>
+<div class="absolute inset-0 bg-paper border border-ink/15 rounded-card transform rotate-[1deg] translate-x-1 translate-y-1 opacity-70 shadow-sm"></div>
+<div class="relative w-full h-full bg-paper rounded-card border border-ink/10 card-shadow flex flex-col p-8">
+<div class="flex-1 flex flex-col justify-center items-center text-center space-y-8">
+<div class="space-y-4">
+<p class="font-serif text-graphite text-sm italic opacity-70 tracking-wide">
+                            Concept
+                        </p>
+<h2 class="font-serif text-4xl md:text-5xl font-bold leading-tight text-ink">
+                            Wabi-Sabi
+                        </h2>
+</div>
+<div class="w-12 h-px bg-ink/10"></div>
+<p class="font-serif text-xl leading-relaxed text-ink/80 max-w-[90%]">
+                        A world view centered on the acceptance of transience and imperfection. The aesthetic is sometimes described as one of beauty that is "imperfect, impermanent, and incomplete".
+                    </p>
+</div>
+<div class="flex-none flex justify-between items-end pt-6 border-t border-ink/5 mt-4">
+<span class="font-mono text-[10px] uppercase tracking-wider text-graphite/60">Last viewed: 2h ago</span>
+<button class="group hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-hanko text-[24px] fill-1" style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="flex-none px-8 pb-10 pt-4 relative z-10">
+<div class="flex items-center justify-center gap-4 max-w-sm mx-auto w-full">
+<button class="flex-1 h-14 rounded-pill border border-graphite/30 bg-paper-dark hover:bg-graphite/10 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group shadow-sm">
+<span class="material-symbols-outlined text-graphite text-[18px] group-hover:rotate-[-10deg] transition-transform">replay</span>
+<span class="font-mono text-[11px] font-bold tracking-widest text-graphite uppercase">Again</span>
+</button>
+<button class="flex-1 h-14 rounded-pill border border-hanko/30 bg-hanko/5 hover:bg-hanko/10 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group shadow-sm">
+<span class="font-mono text-[11px] font-bold tracking-widest text-hanko uppercase">Mastered</span>
+<span class="material-symbols-outlined text-hanko text-[18px] group-hover:translate-x-1 transition-transform">check_circle</span>
+</button>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soft Flow - Card Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#B85C5C", // Updated to Hanko Red per request
+                        "oatmeal": "#F2F0E9", // Background
+                        "clay": "#F9F8F4", // Surface
+                        "clay-dark": "#E8E6DE", // Pressed/Inset
+                        "charcoal": "#4A4843", // Text
+                        "stone": "#9C9A93", // Muted
+                        "gold": "#D4A373", // Accent Positive
+                        "coral": "#D48C8C", // Accent Negative
+                        "hanko": "#B85C5C", // Muted Red / Hanko Red
+                    },
+                    fontFamily: {
+                        "display": ["Nunito", "sans-serif"],
+                        "body": ["Quicksand", "sans-serif"],
+                        "manrope": ["Manrope", "sans-serif"], 
+                    },
+                    boxShadow: {
+                        "neumorphic-flat": "8px 8px 16px #D1D1C7, -8px -8px 16px #FFFFFF",
+                        "neumorphic-pressed": "inset 6px 6px 12px #D1D1C7, inset -6px -6px 12px #FFFFFF",
+                        "hanko-btn": "8px 8px 16px #D4A6A6, -8px -8px 16px #FFD4D4", 
+                    },
+                    borderRadius: {
+                        "card": "32px",
+                        "btn": "16px",
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">textarea::-webkit-scrollbar {
+    width: 8px
+    }
+textarea::-webkit-scrollbar-track {
+    background: transparent
+    }
+textarea::-webkit-scrollbar-thumb {
+    background-color: #D1D1C7;
+    border-radius: 20px;
+    border: 3px solid transparent;
+    background-clip: content-box
+    }
+body {
+    min-height: max(884px, 100dvh);
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDYFnXMAFFfBiqjK-mizXG88O7kCi0fW-xJC0l0_1LxgCU61tit2OEmhzVWlD3hqJlmClwNthql-ti0lmmYzJnc0eqn6vE6h9xhILeHMA8ygxs-GKGYJgTSTrmxRNk66xI_b_xucqIWRZqzTLuf-3ajURY4r3Abj5UkiWD3cDjGdDGPjcW6GtLD6-AHVEz6XnqIDZV9dPg5Y_IC_CgxxWeU-uscA2UxS5WJ_nY3pFBPNbOQ1q2u_GUjVv9pDYx-VSf8z1nCfLCwYbVs)
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-oatmeal text-charcoal font-body h-screen w-full overflow-hidden flex flex-col items-center justify-end relative">
+<div aria-hidden="true" class="absolute inset-0 w-full h-full flex flex-col p-6 opacity-30 pointer-events-none">
+<div class="flex justify-between items-center mb-8">
+<h1 class="text-3xl font-display font-bold text-charcoal">Deck Flow</h1>
+<div class="w-12 h-12 rounded-2xl bg-clay shadow-neumorphic-flat flex items-center justify-center">
+<span class="material-symbols-outlined text-hanko">menu</span>
+</div>
+</div>
+<div class="flex-1 w-full max-w-sm mx-auto bg-clay rounded-[32px] shadow-neumorphic-flat mb-24"></div>
+</div>
+<div class="absolute inset-0 bg-[#4A4843]/30 backdrop-blur-[2px] z-10"></div>
+<div class="relative z-20 w-full max-w-sm h-[75vh] mb-[10vh] bg-clay rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.15)] flex flex-col overflow-hidden">
+<div class="w-full flex justify-center pt-4 pb-2">
+<div class="w-12 h-1.5 rounded-full bg-stone/40"></div>
+</div>
+<div class="px-8 pt-2 pb-4 text-center">
+<h2 class="font-display text-2xl font-bold text-charcoal">New Thought</h2>
+<p class="text-stone text-xs font-medium mt-0.5 uppercase tracking-wide">Digital Wabi-Sabi</p>
+</div>
+<div class="flex-1 overflow-y-auto px-6 pb-28">
+<form class="flex flex-col gap-6">
+<div class="group">
+<div class="flex justify-between items-baseline mb-2">
+<label class="font-display font-bold text-sm text-stone pl-2 uppercase tracking-tighter" for="front-input">Front Side</label>
+<span class="text-[10px] font-bold tracking-widest text-hanko/60 bg-hanko/5 px-2 py-0.5 rounded-full">QUESTION</span>
+</div>
+<div class="relative w-full h-32 rounded-2xl bg-clay-dark shadow-neumorphic-pressed transition-shadow duration-300 focus-within:shadow-[inset_8px_8px_16px_#d9d7cf,inset_-8px_-8px_16px_#ffffff]">
+<textarea class="w-full h-full bg-transparent border-none resize-none p-4 text-base text-charcoal placeholder-stone/50 focus:ring-0 focus:outline-none rounded-2xl" id="front-input" placeholder="Concept..."></textarea>
+<div class="absolute bottom-3 right-3 bg-oatmeal/80 px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1">
+<span class="text-[10px] font-bold text-hanko">12</span>
+<span class="text-[8px] text-stone font-bold">/</span>
+<span class="text-[8px] text-stone font-bold">15</span>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between items-baseline mb-2">
+<label class="font-display font-bold text-sm text-stone pl-2 uppercase tracking-tighter" for="back-input">Back Side</label>
+<span class="text-[10px] font-bold tracking-widest text-stone bg-oatmeal px-2 py-0.5 rounded-full">ANSWER</span>
+</div>
+<div class="relative w-full h-32 rounded-2xl bg-clay-dark shadow-neumorphic-pressed transition-shadow duration-300 focus-within:shadow-[inset_8px_8px_16px_#d9d7cf,inset_-8px_-8px_16px_#ffffff]">
+<textarea class="w-full h-full bg-transparent border-none resize-none p-4 text-base text-charcoal placeholder-stone/50 focus:ring-0 focus:outline-none rounded-2xl" id="back-input" placeholder="Meaning..."></textarea>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pl-1">
+<button class="px-3 py-1.5 rounded-lg bg-oatmeal text-stone text-xs font-bold border border-transparent hover:border-hanko/30 transition-colors" type="button">
+                    # Language
+                </button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-oatmeal text-stone hover:text-hanko transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</form>
+</div>
+<div class="absolute bottom-0 left-0 w-full bg-clay/95 backdrop-blur-md px-6 py-5 flex flex-col items-center gap-3 z-30">
+<button class="w-full group relative flex items-center justify-center gap-3 bg-hanko text-white font-display font-bold text-lg px-8 py-4 rounded-full shadow-[4px_6px_15px_rgba(184,92,92,0.4)] active:scale-[0.97] transition-all duration-200">
+<span>SAVE THOUGHT</span>
+<span class="material-symbols-outlined text-[22px] group-hover:translate-x-0.5 transition-transform">check_circle</span>
+</button>
+<button class="font-display font-bold text-stone/70 hover:text-charcoal transition-colors px-4 py-1 text-xs uppercase tracking-widest">
+            Cancel
+        </button>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,215 @@
+# Soft Flow Mode
+
+## Product Overview
+
+**The Pitch:** A hyper-minimalist flashcard tool designed for "micro-learning" without cognitive load. By constraining content to short bites and using a soft, tactile interface, it turns memorization into a meditative, fluid habit rather than a chore.
+
+**For:** Language learners, medical students, and thinkers who need to memorize complex concepts in bite-sized, low-stress sessions.
+
+**Device:** Mobile
+
+**Design Direction:** **Tactile Neumorphism Meets Organic Zen.** A palette of oatmeal, sage, and unbleached cotton. Elements feel like soft clay or smooth stones. Shadows are diffuse and warm, not sharp.
+
+**Inspired by:** *Headspace* (soft shapes), *Notion* (minimalism), *Amie* (joyful interactions).
+
+---
+
+## Screens
+
+- **01 Deck Flow (Home):** The infinite stream of learning cards.
+- **02 Card Detail (Edit):** Modal for quick edits or creation.
+- **03 Library Hub:** Dashboard for managing Favorites, Trash, and All Cards.
+- **04 CSV Import:** Simple interface for bulk data entry.
+
+---
+
+## Key Flows
+
+**Flow: The Review Loop**
+
+1.  User lands on **Deck Flow** -> Sees top card floating on "Oatmeal" background.
+2.  User taps card -> Card softly rotates 180° (Y-axis) to reveal answer.
+3.  User swipes right -> Card glows warm gold, slides off-screen; counter increments.
+4.  User swipes left -> Card glows soft red, dissolves; moves to Trash.
+
+**Flow: Bulk Add**
+
+1.  User taps Menu button on **Deck Flow** -> Opens **Library Hub**.
+2.  User taps "CSV Upload" -> Selects file.
+3.  System parses -> Shows preview list -> User confirms.
+
+---
+
+<details>
+<summary>Design System</summary>
+
+## Color Palette
+
+- **Primary:** `#7C9082` - Sage Green (Action buttons, active states)
+- **Background:** `#F2F0E9` - Warm Oatmeal (Main app background)
+- **Surface:** `#F9F8F4` - Off-White (Card face, modals)
+- **Surface Dark:** `#E8E6DE` - Pressed state / inset backgrounds
+- **Text:** `#4A4843` - Soft Charcoal (Primary text)
+- **Muted:** `#9C9A93` - Stone Grey (Metadata, hints)
+- **Accent Positive:** `#D4A373` - Warm Gold (Favorite action)
+- **Accent Negative:** `#D48C8C` - Muted Coral (Delete action)
+
+## Typography
+
+Using rounded, humanist sans-serifs to match the organic shapes.
+
+- **Headings:** *Nunito*, 700, 28px (Soft, rounded terminals)
+- **Body:** *Quicksand*, 500, 18px (High legibility, friendly)
+- **Small text:** *Quicksand*, 600, 13px (Caps, tracking +0.05em)
+- **Buttons:** *Nunito*, 700, 16px
+
+**Style Notes:**
+- **Neumorphism:** Use two shadows for depth. Top-left light (`#FFFFFF`), bottom-right dark (`#D1D1C7`).
+- **Border Radius:** Heavy use of `24px` to `32px`. Nothing is square.
+- **Motion:** All transitions are `ease-out-cubic`, 400ms.
+
+## Design Tokens
+
+```css
+:root {
+  --color-sage: #7C9082;
+  --color-oatmeal: #F2F0E9;
+  --color-clay: #F9F8F4;
+  --color-charcoal: #4A4843;
+  --shadow-raised: 8px 8px 16px #D1D1C7, -8px -8px 16px #FFFFFF;
+  --shadow-pressed: inset 6px 6px 12px #D1D1C7, inset -6px -6px 12px #FFFFFF;
+  --font-heading: 'Nunito', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+  --radius-card: 32px;
+  --radius-btn: 16px;
+}
+```
+
+</details>
+
+---
+
+<details>
+<summary>Screen Specifications</summary>
+
+### 01 Deck Flow (Home)
+
+**Purpose:** The primary interaction space. Distraction-free memorization.
+
+**Layout:**
+- **Top:** 64px header. Left: "Deck" (Title). Right: Settings/Menu Icon (Hamburger with rounded caps).
+- **Center:** Single Flashcard (300x420px). Centered vertically and horizontally.
+- **Bottom:** Floating Action Button (FAB) `+` centered for adding new card.
+
+**Key Elements:**
+- **The Card:**
+    - `300px` width, `420px` height.
+    - Background: `--color-clay`.
+    - Shadow: `--shadow-raised`.
+    - Radius: `--radius-card`.
+    - Content: Text centered, 24px size.
+    - **Visual Cue:** Tiny "flip" icon (curved arrow) in bottom right corner, opacity 40%.
+- **Menu Button:**
+    - `48px` square, neumorphic raised style.
+    - Icon color: `--color-sage`.
+
+**States:**
+- **Front:** Shows Question (Chinese/English text).
+- **Back:** Shows Answer. Text color slightly lighter (`#6B6964`).
+- **Empty:** Card outline (dashed border `--color-sage`) with text "All clear. Add a thought?"
+
+**Interactions:**
+- **Tap Card:** Rotates 3D Y-axis. Front fades out, Back fades in at 90deg.
+- **Swipe Right:** Card rotates slightly CW (5deg), background pulses `--color-gold` (10% opacity). Release triggers fly-out right.
+- **Swipe Left:** Card rotates slightly CCW (-5deg), background pulses `--color-coral` (10% opacity). Release triggers fly-out left.
+
+---
+
+### 02 Card Detail (Edit/Create)
+
+**Purpose:** Add new knowledge or refine existing cards.
+
+**Layout:** Modal sheet slides up from bottom, covering 90% of screen. Handle bar at top.
+
+**Key Elements:**
+- **Input Fields:**
+    - Two large text areas. No visible borders, just subtle inset shadows (`--shadow-pressed`) to indicate input fields.
+    - Top Field: "Front" (Placeholder: "Concept..."), 18px text.
+    - Bottom Field: "Back" (Placeholder: "Meaning..."), 18px text.
+- **Constraint Counter:**
+    - Small pill badge: `12/15` characters. Turns `--color-coral` if >15.
+- **Action Bar:**
+    - "Cancel" (Text only, Muted).
+    - "Save" (Button, Filled `--color-sage`, White text).
+
+**Interactions:**
+- **Focus:** When tapping a field, the inset shadow deepens.
+- **Save:** Button scales down (95%) on tap, modal slides down.
+
+---
+
+### 03 Library Hub
+
+**Purpose:** Manage sets. Navigate to Trash or Favorites.
+
+**Layout:**
+- **Header:** "Library".
+- **Grid:** 2x2 Grid of "Folders" (Neumorphic Cards).
+
+**Key Elements:**
+- **Folder Cards:**
+    - `160px` square.
+    - Style: Raised neumorphic.
+    - **Card 1: Favorites.** Icon: Star (Gold). Count: "12 Cards".
+    - **Card 2: Trash.** Icon: Bin (Coral). Subtext: "Clears in 7d".
+    - **Card 3: All Cards.** Icon: Stack (Sage).
+    - **Card 4: CSV Import.** Icon: Cloud Upload (Charcoal).
+- **Theme Switch:**
+    - Bottom of screen toggle. "Day / Night". (Night mode shifts oatmeal to Deep Slate `#2C2C2C`).
+
+**Interactions:**
+- **Tap Folder:** Card presses in (inset shadow), then navigates to list view of that category.
+
+---
+
+### 04 CSV Import
+
+**Purpose:** Bulk creation flow.
+
+**Layout:** Simple vertical stack.
+
+**Key Elements:**
+- **Upload Zone:**
+    - Large dashed area (`--color-sage`), rounded corners.
+    - Icon: Document.
+    - Text: "Tap to Select CSV".
+- **Format Guide:**
+    - Small text box: "Format: Front, Back".
+- **Preview List:**
+    - Appears after upload. Scrollable list of rows.
+    - Each row has a "Remove" (x) icon.
+- **Commit Button:**
+    - Bottom sticky button: "Import [x] Cards".
+
+**States:**
+- **Uploading:** Upload zone pulses.
+- **Success:** Green checkmark overlay, auto-redirect to Deck Flow.
+
+</details>
+
+---
+
+<details>
+<summary>Build Guide</summary>
+
+**Stack:** HTML + Tailwind CSS v3
+
+**Build Order:**
+
+1.  **Global Styles & Tokens:** Define the `box-shadow` utilities first. Neumorphism fails without precise shadow values in `tailwind.config.js`. Set up the `Nunito` and `Quicksand` fonts.
+2.  **Deck Flow (Component 01):** This is the core loop. Build the card, the flip animation (CSS `backface-visibility: hidden`), and the swipe gesture physics (use a library like `use-gesture` or Hammer.js logic).
+3.  **Library Hub:** Establish the navigation structure.
+4.  **Card Detail:** Implement the input constraints (<15 chars) logic here.
+5.  **Data Layer:** Connect LocalStorage or backend for CRUD operations.
+
+</details>

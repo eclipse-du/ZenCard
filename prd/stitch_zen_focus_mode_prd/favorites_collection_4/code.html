@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soft Flow - The Ledger</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C24C3A", 
+                        "ink": "#1A1918", 
+                        "paper": "#F4F1EA", 
+                        "paper-dark": "#EBE7DE",
+                        "graphite": "#8C8881",
+                        "soft-gray": "#D8D4CC",
+                    },
+                    fontFamily: {
+                        "serif": ['"Noto Serif SC"', "serif"],
+                        "mono": ['"JetBrains Mono"', "monospace"],
+                    },
+                    borderRadius: {
+                        "xl": "12px",
+                        "2xl": "16px",
+                        "3xl": "24px",
+                        "full": "9999px",
+                    },
+                    backgroundImage: {
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 0px; 
+            background: transparent; 
+        }
+        .bg-texture::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-paper text-ink font-serif antialiased h-screen flex flex-col overflow-hidden bg-texture">
+<header class="flex-none pt-8 pb-4 px-6 relative z-10 bg-paper">
+<div class="flex items-center justify-between mb-6">
+<button class="flex items-center justify-center w-10 h-10 -ml-2 hover:bg-paper-dark transition-colors rounded-full text-ink">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-serif font-bold text-xl text-ink">The Ledger</h1>
+<div class="w-10"></div>
+</div>
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-graphite text-[20px]">search</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 bg-paper-dark border-none rounded-full text-ink placeholder-graphite focus:ring-1 focus:ring-ink/20 focus:bg-white/50 transition-all font-mono text-sm shadow-sm" placeholder="Find a thought..." type="text"/>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-6 pb-32 pt-2 space-y-3">
+<div class="flex justify-between items-end px-2 pt-2 pb-1">
+<span class="font-mono text-[10px] uppercase tracking-widest text-graphite">Total Cards</span>
+<span class="font-mono text-[10px] font-bold text-ink">52</span>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Serendipity</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">Finding something good without looking for it</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Komorebi</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">Sunlight filtering through trees</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Tsundoku</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">Buying books and not reading them</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Mono no aware</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">The pathos of things</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Ikigai</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">A reason for being</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Wabi-sabi</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">Acceptance of transience</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Yūgen</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">A profound, mysterious sense of the beauty of the universe</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white/60 hover:bg-white rounded-2xl border border-ink/5 hover:border-ink/10 transition-all shadow-sm active:scale-[0.99] cursor-pointer">
+<div class="flex flex-col gap-1 overflow-hidden">
+<h3 class="text-lg font-bold text-ink truncate font-serif">Shibui</h3>
+<span class="font-mono text-[10px] text-graphite truncate max-w-[200px]">Simple, subtle, and unobtrusive beauty</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-graphite hover:bg-paper-dark hover:text-ink transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</main>
+<div class="fixed bottom-8 right-6 z-30">
+<button class="w-14 h-14 bg-ink text-paper rounded-full shadow-lg shadow-ink/20 flex items-center justify-center hover:scale-105 active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-[28px] group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</div>
+<div class="fixed bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-paper to-transparent pointer-events-none z-20"></div>
+
+</body></html>

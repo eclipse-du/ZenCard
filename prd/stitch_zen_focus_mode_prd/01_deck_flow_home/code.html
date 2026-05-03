@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soft Flow Mode - Deck Flow</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Nunito:wght@700&amp;family=Quicksand:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7C9082",
+                        "sage": "#7C9082",
+                        "oatmeal": "#F2F0E9",
+                        "clay": "#F9F8F4",
+                        "charcoal": "#4A4843",
+                        "stone": "#9C9A93",
+                        "gold": "#D4A373",
+                        "coral": "#D48C8C",
+                        "background-light": "#F2F0E9",
+                        "background-dark": "#2C2C2C",
+                    },
+                    fontFamily: {
+                        "display": ["Nunito", "sans-serif"],
+                        "body": ["Quicksand", "sans-serif"],
+                        "sans": ["Manrope", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "neumorphic-raised": "8px 8px 16px #D1D1C7, -8px -8px 16px #FFFFFF",
+                        "neumorphic-pressed": "inset 6px 6px 12px #D1D1C7, inset -6px -6px 12px #FFFFFF",
+                        "neumorphic-sm": "4px 4px 8px #D1D1C7, -4px -4px 8px #FFFFFF",
+                        "neumorphic-flat": "6px 6px 12px #D1D1C7, -6px -6px 12px #FFFFFF",
+                    },
+                    borderRadius: {
+                        "card": "32px",
+                        "btn": "16px",
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-charcoal dark:text-slate-200 antialiased min-h-screen flex flex-col overflow-hidden font-body transition-colors duration-300">
+<header class="flex items-center justify-between px-6 pt-6 pb-2 w-full h-20 z-10 shrink-0">
+<button class="flex items-center gap-2 group">
+<h1 class="font-display text-[28px] font-bold text-charcoal dark:text-slate-100 tracking-tight uppercase">All</h1>
+<span class="material-symbols-outlined text-stone group-hover:text-sage transition-colors text-[24px]">expand_more</span>
+</button>
+<button aria-label="Menu" class="w-12 h-12 flex items-center justify-center rounded-btn bg-background-light dark:bg-background-dark shadow-neumorphic-raised text-sage hover:scale-[0.98] active:shadow-neumorphic-pressed transition-all duration-300">
+<span class="material-symbols-outlined !text-[28px]" style="font-variation-settings: 'wght' 600;">menu</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center w-full relative perspective-1000 p-6">
+<div class="relative w-full max-w-[380px] h-[70vh] cursor-pointer group" onclick="this.classList.toggle('flipped')">
+<div class="card-inner relative w-full h-full duration-500 ease-out-cubic transform-style-3d transition-transform">
+<div class="absolute w-full h-full inset-0 backface-hidden bg-clay dark:bg-[#3a3a3a] rounded-card shadow-neumorphic-raised flex flex-col p-6 border border-white/40 dark:border-white/5 relative overflow-hidden">
+<div class="absolute top-1/2 left-4 -translate-y-1/2 z-20 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[32px] text-stone">chevron_left</span>
+</div>
+<div class="absolute top-1/2 right-4 -translate-y-1/2 z-20 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[32px] text-stone">chevron_right</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center gap-8 z-10 px-8">
+<span class="text-stone text-xs font-bold uppercase tracking-wider bg-oatmeal/50 px-3 py-1 rounded-full">Concept</span>
+<h2 class="font-display text-4xl sm:text-5xl font-bold text-charcoal dark:text-white leading-tight text-center">Serendipity</h2>
+</div>
+<div class="w-full pt-4 flex items-end justify-between z-10 relative">
+<div class="flex items-center justify-start flex-1">
+<button class="text-coral/90 hover:text-coral transition-colors" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined !text-[28px] fill-current" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="text-stone/50 text-[13px] font-medium absolute left-1/2 -translate-x-1/2 bottom-1 whitespace-nowrap">
+                            Last seen: 3 days ago
+                        </div>
+<div class="flex-1"></div> 
+</div>
+<div class="absolute -bottom-20 -right-20 w-64 h-64 bg-gradient-to-tl from-sage/5 to-transparent rounded-full pointer-events-none"></div>
+</div>
+<div class="absolute w-full h-full inset-0 backface-hidden rotate-y-180 bg-clay dark:bg-[#3a3a3a] rounded-card shadow-neumorphic-raised flex flex-col p-6 border border-white/40 dark:border-white/5 relative overflow-hidden">
+<div class="absolute top-1/2 left-4 -translate-y-1/2 z-20 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[32px] text-stone">chevron_left</span>
+</div>
+<div class="absolute top-1/2 right-4 -translate-y-1/2 z-20 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[32px] text-stone">chevron_right</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center gap-8 z-10 px-8">
+<span class="text-stone text-xs font-bold uppercase tracking-wider bg-oatmeal/50 px-3 py-1 rounded-full">Meaning</span>
+<p class="font-body text-xl sm:text-2xl font-medium text-charcoal/90 dark:text-slate-200 leading-relaxed text-center">
+                            The occurrence of events by chance in a happy or beneficial way.
+                        </p>
+</div>
+<div class="w-full pt-4 flex items-end justify-between z-10 relative opacity-60">
+<div class="flex items-center justify-start flex-1">
+<span class="material-symbols-outlined !text-[28px] text-coral/90" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="text-stone/50 text-[13px] font-medium absolute left-1/2 -translate-x-1/2 bottom-1 whitespace-nowrap">
+                            Last seen: 3 days ago
+                        </div>
+<div class="flex-1"></div> 
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed inset-0 pointer-events-none -z-10 bg-gradient-to-br from-white/40 to-transparent opacity-50"></div>
+<script>
+        // Simple JS to toggle flip state for demonstration purposes
+        const card = document.querySelector('.group');
+        if(card) {
+            card.addEventListener('click', function() {
+                this.classList.toggle('flipped');
+            });
+        }
+    </script>
+</body></html>

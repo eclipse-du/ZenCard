@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soft Flow - The Bin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C24C3A", 
+                        "hanko": "#B93A2B",
+                        "ink": "#1A1918",
+                        "paper": "#F4F1EA", 
+                        "paper-dark": "#EBE7DE",
+                        "graphite": "#8C8881",
+                        "graphite-light": "#B8B5AD",
+                        "bin-row": "#EFEDE7",
+                        "soft-gray": "#9CA3AF",
+                    },
+                    fontFamily: {
+                        "serif": ['"Noto Serif SC"', "serif"],
+                        "mono": ['"JetBrains Mono"', "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "12px", 
+                        "sm": "8px",
+                        "md": "12px",
+                        "lg": "16px",
+                        "xl": "24px",
+                        "full": "9999px",
+                    },
+                    backgroundImage: {
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 4px;
+        }
+        .bg-texture::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-paper text-ink font-serif antialiased h-screen flex flex-col overflow-hidden bg-texture">
+<header class="flex-none pt-12 pb-4 px-6 relative z-10 bg-paper/95 backdrop-blur-sm">
+<div class="flex items-center justify-between mb-2">
+<button class="flex items-center justify-center w-10 h-10 -ml-2 hover:bg-ink/5 transition-colors rounded-full group">
+<span class="material-symbols-outlined text-ink/80 text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-serif text-lg font-bold text-ink/90 tracking-wide">The Bin</h1>
+<div class="w-10"></div>
+</div>
+<div class="flex items-baseline justify-center px-2">
+<p class="font-mono text-[10px] text-graphite tracking-widest uppercase">Items auto-delete in 30 days</p>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto relative z-0 pb-32 px-4">
+<div class="space-y-3 pt-2">
+<div class="group relative p-4 bg-bin-row rounded-lg flex items-center justify-between shadow-sm border border-transparent hover:border-ink/5 transition-all">
+<div class="flex-1 pr-4 opacity-60 group-hover:opacity-80 transition-opacity">
+<h3 class="text-base font-medium text-ink leading-snug line-through decoration-graphite/40">Ephemeral</h3>
+<p class="font-mono text-[10px] text-graphite mt-1">Deleted 2d ago</p>
+</div>
+<button aria-label="Restore" class="w-8 h-8 flex items-center justify-center rounded-full bg-paper hover:bg-white text-graphite hover:text-ink shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+<div class="group relative p-4 bg-bin-row rounded-lg flex items-center justify-between shadow-sm border border-transparent hover:border-ink/5 transition-all">
+<div class="flex-1 pr-4 opacity-60 group-hover:opacity-80 transition-opacity">
+<h3 class="text-base font-medium text-ink leading-snug line-through decoration-graphite/40">Frivolous</h3>
+<p class="font-mono text-[10px] text-graphite mt-1">Deleted 5d ago</p>
+</div>
+<button aria-label="Restore" class="w-8 h-8 flex items-center justify-center rounded-full bg-paper hover:bg-white text-graphite hover:text-ink shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+<div class="group relative p-4 bg-bin-row rounded-lg flex items-center justify-between shadow-sm border border-transparent hover:border-ink/5 transition-all">
+<div class="flex-1 pr-4 opacity-60 group-hover:opacity-80 transition-opacity">
+<h3 class="text-base font-medium text-ink leading-snug line-through decoration-graphite/40">Superfluous</h3>
+<p class="font-mono text-[10px] text-graphite mt-1">Deleted 1w ago</p>
+</div>
+<button aria-label="Restore" class="w-8 h-8 flex items-center justify-center rounded-full bg-paper hover:bg-white text-graphite hover:text-ink shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+<div class="group relative p-4 bg-bin-row rounded-lg flex items-center justify-between shadow-sm border border-transparent hover:border-ink/5 transition-all">
+<div class="flex-1 pr-4 opacity-60 group-hover:opacity-80 transition-opacity">
+<h3 class="text-base font-medium text-ink leading-snug line-through decoration-graphite/40">Clutter</h3>
+<p class="font-mono text-[10px] text-graphite mt-1">Deleted 1w ago</p>
+</div>
+<button aria-label="Restore" class="w-8 h-8 flex items-center justify-center rounded-full bg-paper hover:bg-white text-graphite hover:text-ink shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+<div class="group relative p-4 bg-bin-row rounded-lg flex items-center justify-between shadow-sm border border-transparent hover:border-ink/5 transition-all">
+<div class="flex-1 pr-4 opacity-60 group-hover:opacity-80 transition-opacity">
+<h3 class="text-base font-medium text-ink leading-snug line-through decoration-graphite/40">Distraction</h3>
+<p class="font-mono text-[10px] text-graphite mt-1">Deleted 2w ago</p>
+</div>
+<button aria-label="Restore" class="w-8 h-8 flex items-center justify-center rounded-full bg-paper hover:bg-white text-graphite hover:text-ink shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+<div class="group relative p-4 bg-bin-row rounded-lg flex items-center justify-between shadow-sm border border-transparent hover:border-ink/5 transition-all">
+<div class="flex-1 pr-4 opacity-60 group-hover:opacity-80 transition-opacity">
+<h3 class="text-base font-medium text-ink leading-snug line-through decoration-graphite/40">Noise</h3>
+<p class="font-mono text-[10px] text-graphite mt-1">Deleted 2w ago</p>
+</div>
+<button aria-label="Restore" class="w-8 h-8 flex items-center justify-center rounded-full bg-paper hover:bg-white text-graphite hover:text-ink shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+<div class="pt-8 pb-4 text-center opacity-40">
+<span class="material-symbols-outlined text-[32px] text-graphite mb-2">delete_sweep</span>
+<p class="font-serif text-sm text-graphite italic">That's all the waste.</p>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-paper via-paper to-transparent z-20">
+<button class="w-full bg-hanko text-paper h-14 rounded-full flex items-center justify-center gap-2 hover:bg-primary transition-colors shadow-lg shadow-hanko/20">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+<span class="font-mono text-xs font-bold tracking-[0.1em] uppercase">Empty Bin</span>
+</button>
+</div>
+</body></html>
